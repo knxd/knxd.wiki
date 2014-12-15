@@ -5,6 +5,8 @@ knxd currently builds and install a lot of example programs. Some commonly used 
 * keep the names or prefix them with knxd (knxdgroupread,knxdgroupwrite,...)
 * perhaps create a new tool to control knxd
 
+* Compatibility should be considered, there are some solutions out there which directly use these "examples" from the Shell.
+
 ## To be installed by default
 
 * groupread
