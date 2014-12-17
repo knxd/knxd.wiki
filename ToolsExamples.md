@@ -13,7 +13,7 @@ knxd currently builds and install a lot of example programs. Some commonly used 
 * groupwrite
 * grouplisten
 
-## complet list of binaries
+## complete list of binaries
 
 * bcu/
  * bcuaddrtab
