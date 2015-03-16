@@ -1,4 +1,4 @@
-In order to clean up this code base, one should employ the following conventions when contributing to this project. Note that, this list is incomplete in it's current form. I urge you to evaluate and extend these guidelines.
+In order to clean up this code base, one should employ the following conventions when contributing to this project. Note that, this list is incomplete in its current form. I urge you to evaluate and extend these guidelines.
 
 ### Header units
 Files containing header units should carry a file extension `.h`. 
