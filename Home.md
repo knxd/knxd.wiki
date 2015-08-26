@@ -1,7 +1,5 @@
 knxd is a fork of eibd from the [bcuskd-0.0.5](https://www.auto.tuwien.ac.at/~mkoegler/index.php/bcusdk) which is no longer maintained.
 
-Version 0.0.5 is a very stable and widely used version. So this version with some bugfixes and cleanup will become knxd-1.0.0.
-
 # Features
 
 KNX (or EIB) is a low-speed bus system for home or building automation. It's an established industry standard with many manufacturers and very good interoperability.
@@ -10,6 +8,8 @@ KNX messages can be transmitted
 * on the physical bus wires which 99% of KNX devices use
 * as multicast datagrams via IP
 * as non-multicast datagrams, directed at a physical gateway
+* using a TCP connection
+* using a Unix socket
 
 `knxd`'s main use is to relay KNX messages between these interfaces. It also supports the standard gateway discovery protocol and offers various methods to monitor messages, many of which are currently somewhat broken (for historical reasons).
 
@@ -58,6 +58,8 @@ You might want to read the help text:
     Arguments are processed in order.
     Modifiers affect the device mentioned afterwards.
     
+      --allow-forced-broadcast   Treat routing counter 7 as per KNX spec
+                                 (dangerous)
       -b, --layer2=driver:[arg]  a Layer-2 driver to use (knxd supports more than
                                  one)
       -c, --GroupCache           enable caching of group communication network
@@ -149,6 +151,16 @@ With the exception of multicast, technically a server is not an interface – it
 ## Debugging et al.
 
 Use `-t 0xffc -f 9` if you want to watch in excruciating detail what `knxd` is doing.
+
+There are two ways to monitor bus messages with `knxtool`.
+
+* The "vbusmonitor" modes hook into the router and get a copy of every message.
+
+  This is almost always the mode you want.
+
+* The "busmonitor" modes detach your physical interface and send every bus message to the monitor.
+
+  The interface will not participate in routing KNX messages while you're monitoring it.
 
 # Development
 ## Milestone 1.0.0
