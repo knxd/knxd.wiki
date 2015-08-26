@@ -124,11 +124,15 @@ The `-i` and `-u` options tell knxd to accept client connections on a specific I
 
 #### Multicast server
 
-The `-S` option starts a multicast server; the default is port 3671 on address 224.0.23.12. A lone multicast server is rather uninteresting; most likely, you really want options `-n HOSTNAME -D -T -R -S`.
+The `-S` option starts a multicast server; the default is port 3671 on address 224.0.23.12. Most likely, you really want options `-R -S` so that knxd actually routes multicast data. This is the network mode ETS uses when you attach to an interface. Note that multicast packets get blocked by some WLAN APs.
+
+#### Tunneling server
+
+`-T -S` starts a UDP-based server to which clients can connect. This is the network mode ETS uses if you attach to a specific host. Most likely, you really want `-n HOSTNAME -D -T -R -S`.
 
 #### Multicast client
 
-The `-b ip:` option also connects to multicast; however, it treats the multicast address like a glorified KNX wire with no bells and whistles. Use this if some other device (knxd of otherwise) provides the server features.
+The `-b ip:` option also connects to multicast; however, it just treats the multicast address like a glorified KNX wire with no bells and whistles. Use this if some other device (knxd or otherwise) provides the server features.
 
 Some older and/or buggy WLAN gateways don't forward multicast data.
 
@@ -137,6 +141,10 @@ Some older and/or buggy WLAN gateways don't forward multicast data.
 Use `-b ipt:your-knx-gateway` or `-b iptn:your-knx-gateway`. depending on whether you need address translation.
 
 Some older KNX/IP interfaces don't really work with this method. It's recommended to use multicast wherever possible.
+
+### Single-server mode
+
+With the exception of multicast, technically a server is not an interface – it creates a new one for every connecting client. Thus, starting `knxd -u` or `knxd -TS` just to facilitate a couple of clients to talk to each other (i.e. not using any other interface option) makes sense – in theory. However, in actual practice this is a configuration error. If you really intent to run knxd that way, you need to add a `dummy:` interface.
 
 ## Debugging et al.
 
