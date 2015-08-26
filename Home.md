@@ -154,6 +154,9 @@ Use `-t 0xffc -f 9` if you want to watch in excruciating detail what `knxd` is d
 ## Milestone 1.0.0
 * cleanup code base
  * which tools to install by default, which keep only as examples -> [List of Tools](ToolsExamples)
-* allow for multiple L2 interfaces (in progress)
-* add tests
+* add more tests
 * add documentation
+
+## Milestone 1.2
+* replace pthsem
+ * libev seems sufficient
