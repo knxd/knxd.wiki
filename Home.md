@@ -156,11 +156,11 @@ There are two ways to monitor bus messages with `knxtool`.
 
 * The "vbusmonitor" modes hook into the router and get a copy of every message.
 
-  This is almost always the mode you want.
+  This is probably the mode you want.
 
 * The "busmonitor" modes detach your physical interface and send every bus message to the monitor.
 
-  The interface will not participate in routing KNX messages while you're monitoring it.
+  This mode is disruptive: the interface will not participate in routing KNX messages while you're monitoring it. Currently, the only way to tell `knxd` which interface you want to affect is to add the `-N` option in front of every interface you do *not* want to monitor.
 
 # Development
 ## Milestone 1.0.0
