@@ -22,7 +22,8 @@ There's a rudimentary shell script for testing …
 
 ## rpm.spec -- not everybody runs Debian
 
-* What's the status of libpthsem on RPM-based systems?
+* See specific page on this subject
+ 
 
 ## See also:
 
