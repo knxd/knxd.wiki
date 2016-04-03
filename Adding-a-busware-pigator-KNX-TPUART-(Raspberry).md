@@ -10,8 +10,15 @@ When developing this wiki page, I had the following configuration:
 - knxd installed according to README
 
 ## Installation
-After physical installation of the board, and powering of the raspberry pi, the knx interface will become /dev/ttyAMA0, which is owned by root. Comparable to the [Installation of the TUL](https://github.com/knxd/knxd#adding-a-tpuart-usb-interface) we need to change that.
+After physical installation of the board, and powering of the raspberry pi, the knx interface will become /dev/ttyAMA0, which is owned by root. Comparable to the [Installation of the TUL](https://github.com/knxd/knxd#adding-a-tpuart-usb-interface) we need to change that, and we need to change the fact that any tty Interface is automatically used by the `getty` service that allows terminal services on serial lines. If you do need that service (you connect to your raspberry pi with a terminal over a serial line (and not via (w)lan) you need to figure out a different approach!
 
+### Disabling getty:
+````bash
+$ sudo raspi-config
+````
+In `9 Advanced` go to `A8 Serial` and disable the service.
+
+### udev configuration of the interface
 First we collect two parameters of the interface, we query them with:
 ````bash
 $ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*uart
@@ -32,6 +39,12 @@ The active contents of this file contains of just one line (if you have one knx 
 ACTION=="add", SUBSYSTEM=="tty", ATTRS{id}=="00241011", KERNELS=="3f201000.uart", SYMLINK+="ttyKNX1", OWNER="knxd"
 ````
 It is important that the **KERNELS==** and the **ATTRS{id}==** entries exactly match your results from the query above!
-After a reboot you will have an device link */dev/ttyKNX1* which is owned by knxd and can be used for the knxd **--layer2:tpuarts:/dev/ttyKNX1**
+After a reboot you will have a device `/dev/ttyAMA0` which is owned by knxd, it has a new link `/dev/ttyKNX1` which can be used for the knxd **--layer2:tpuarts:/dev/ttyKNX1**
 
+````bash
+pi@raspberry:~ $ ls -ahl /dev/ttyKNX1
+lrwxrwxrwx 1 root root 7 Mär 19 21:36 /dev/ttyKNX1 -> ttyAMA0
+pi@raspberry:~ $ ls -ahl /dev/ttyAMA0
+crw-rw---- 1 knxd dialout 204, 64 Apr  3 21:22 /dev/ttyAMA0
+````
 
