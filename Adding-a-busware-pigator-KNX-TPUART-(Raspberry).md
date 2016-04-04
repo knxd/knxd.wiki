@@ -57,6 +57,7 @@ crw-rw---- 1 knxd dialout 204, 64 Apr  3 21:22 /dev/ttyAMA0
 ## Make it work on a Raspberry Pi3
 Out of the box the pigator TPUART does not run on the Pi3, since the PI3 uses the ttyAMA0 serial port for bluetooth and instead maps the corresponding GPIO pins to UART1 (UART0 on PI 1+2), which is a software UART. Unfortunately this software UART's baudrate depends on the CPU clock, which can change under load conditions.
 The most straight forward solution is to switch off Bluetooth and map the pins back to the same UART as in older versions. See also: https://openenergymonitor.org/emon/node/12311
+
 The solution applies to Raspbian Jessy with systemd (default on Jessy) as initialization backend.
 
 First update your Pi
