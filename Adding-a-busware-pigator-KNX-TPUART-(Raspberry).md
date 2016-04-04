@@ -39,6 +39,12 @@ The active contents of this file contains of just one line (if you have one knx 
 ACTION=="add", SUBSYSTEM=="tty", ATTRS{id}=="00241011", KERNELS=="3f201000.uart", SYMLINK+="ttyKNX1", OWNER="knxd"
 ````
 It is important that the **KERNELS==** and the **ATTRS{id}==** entries exactly match your results from the query above!
+
+To be able the drive the TPUART port, add the knxd user to the dialout group
+````bash
+pi@raspberry:~ $ sudo usermod -a -G dialout knxd
+````
+
 After a reboot you will have a device `/dev/ttyAMA0` which is owned by knxd, it has a new link `/dev/ttyKNX1` which can be used for the knxd **--layer2:tpuarts:/dev/ttyKNX1**
 
 ````bash
