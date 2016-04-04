@@ -85,4 +85,4 @@ We also need to disconnect the BT modem from the UART
 $ sudo systemctl disable hciuart
 ````
 
-Now also your Pi3 is prepared to run the pigator TPUART module.
+After reboot your Pi3 is prepared to run the pigator TPUART module.
