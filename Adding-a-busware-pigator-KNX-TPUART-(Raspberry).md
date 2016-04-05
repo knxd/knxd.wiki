@@ -1,5 +1,5 @@
 ## About
-This wiki page is about enabling an extension board for KNX bus access sold by http://busware.de for the Raspberry 1b+ and 2 (and presumably also 3)
+This wiki page is about enabling an extension board for KNX bus access sold by http://busware.de for the Raspberry 1b+ and 2 (and also 3, see [below](https://github.com/knxd/knxd/wiki/Adding-a-busware-pigator-KNX-TPUART-(Raspberry)#make-it-work-on-a-raspberry-pi3))
 
 <img alt="Picture of hardware" src="http://shop.busware.de/images/IMG_4727.jpg" width="160" height="107">
 
