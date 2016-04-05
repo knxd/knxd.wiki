@@ -18,88 +18,10 @@ KNX messages can be transmitted
 You might want to read the help text:
 
     $ knxd --help
-    knxd -- a commonication stack for EIB/KNX
-    (C) 2005-2015 Martin Koegler <mkoegler@auto.tuwien.ac.at> et al.
-    Supported Layer-2 URLs are:
-    ft12:/dev/ttySx
-    ip:[multicast_addr[:port]]
-    ipt:router-ip[:dest-port[:src-port[:nat-ip[:data-port]]]]]
-    iptn:router-ip[:dest-port[:src-port]]
-    bcu1s:/dev/ttySx
-    tpuarts:/dev/ttySx
-    usb:[bus[:device[:config[:interface]]]]
-    ncn5120:/dev/ttySx
-    dummy:
+
+For an explanation of the command line parameters and their order see https://github.com/knxd/knxd/wiki/Command-line-parameters
     
-    ft12 connects over a serial line without any driver with the FT1.2 Protocol to
-    a BCU 2
-    
-    ip connects with the EIBnet/IP Routing protocol over an EIBnet/IP gateway. The
-    gateway must be configured to route the necessary addresses
-    
-    ipt connects with the EIBnet/IP Tunneling protocol over an EIBnet/IP gateway.
-    The gateway must be configured to route the necessary addresses
-    
-    iptn connects with the EIBnet/IP Tunneling protocol over an EIBnet/IP gateway
-    using NAT mode
-    
-    bcu1s connects using the PEI16 Protocol over a BCU to the bus (using an
-    experimental user mode driver)
-    
-    tpuarts connects to the EIB bus over a TPUART (using a serial interface)
-    
-    usb connects over a KNX USB interface
-    
-    NCN5120 connects to the EIB bus over an NCN5120 with 38400 baud and 8-bit
-    mode
-    
-    dummy is a no-op driver, used for testing
-    
-    Arguments are processed in order.
-    Modifiers affect the device mentioned afterwards.
-    
-      --allow-forced-broadcast   Treat routing counter 7 as per KNX spec
-                                 (dangerous)
-      -b, --layer2=driver:[arg]  a Layer-2 driver to use (knxd supports more than
-                                 one)
-      -c, --GroupCache           enable caching of group communication network
-                                 state
-      -d, --daemon[=FILE]        start the programm as daemon. Output will be
-                                 written to FILE if given
-      -D, --Discovery            enable the EIBnet/IP server to answer discovery
-                                 and description requests (SEARCH, DESCRIPTION)
-      -e, --eibaddr=EIBADDR      set our EIB address to EIBADDR (default 0.0.1)
-      -E, --client-addrs=ADDRSTART   assign addresses ADDRSTART through ADDRSTART+n
-                                 to clients
-      -f, --error=LEVEL          set error level
-      -i, --listen-tcp[=PORT]    listen at TCP port PORT (default 6720)
-      -n, --Name=SERVERNAME      name of the EIBnet/IP server (default is 'knxd')
-          --no-emi-send-queuing  wait for L_Data_ind while sending (for all EMI
-                                 based backends)
-          --no-tunnel-client-queuing   do not assume KNXnet/IP Tunneling bus
-                                 interface can handle parallel cEMI requests
-      -N, --no-monitor           the next Layer2 interface may not enter monitor
-                                 mode
-      -p, --pid-file=FILE        write the PID of the process to FILE
-      -R, --Routing              enable EIBnet/IP Routing in the EIBnet/IP server
-      -S, --Server[=ip[:port]]   starts an EIBnet/IP multicast server
-      -t, --trace=MASK           set trace flags (bitmask)
-          --tpuarts-ack-all-group   tpuarts backend should generate L2 acks for all
-                                 group telegrams
-          --tpuarts-ack-all-individual
-                                 tpuarts backend should generate L2 acks for all
-                                 individual telegrams
-          --tpuarts-disch-reset  tpuarts backend should should use a full interface
-                                 reset (for Disch TPUART interfaces)
-      -T, --Tunnelling           enable EIBnet/IP Tunneling in the EIBnet/IP server
-                                
-      -u, --listen-local[=FILE]  listen at Unix domain socket FILE (default
-                                 /tmp/eib)
-      -?, --help                 Give this help list
-          --usage                Give a short usage message
-      -V, --version              Print program version
-    
-Options are parsed in order. Those which look like they might affect a specific interface probably do; they affect the _next_ interface that's set up with `-b`. The same warning appllies to knxd's debugging state.
+Options are parsed in order. Those which look like they might affect a specific interface probably do; they affect the _next_ interface that's set up with `-b`. The same warning applies to knxd's debugging state.
 
 ## Globals
 
