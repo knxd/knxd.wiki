@@ -2,22 +2,23 @@
 ### General remarks
 The order of parameters is crucial to knxd. Only a few parameters can be placed everywhere in the command line, and to avoid errors, these are treated here as if their position is fixed as it is with all the other parameters.
 
-Though the one-letter abbreviations (POSIX style) are much less type work, the long parameter versions are better readable. `--error=9` is easier to understand than `f 9` (in most languages, at least.).
+Though the one-letter abbreviations (POSIX style) are much less type work, the long parameter versions are more readable. `--error=9` is easier to understand than `-f 9` (in most languages, at least.).
 
 Please note that POSIX parameters behave differently than the "long" versions:
 
 - POSIX parameters can be concatenated: `-DTRS` is the same as `-D -T -R -S`
-- POSIX parameters with arguments do not need a space (but can have) as separator: `-f9` is ok
+- POSIX parameters with arguments may omit a separator: `-f9` is ok, as well as `-f 9`.
 - After a POSIX parameter with arguments the next parameter must be separated with space and new hyphen: `-f9 -t1023` is ok
 - A long parameter is marked with two hyphens and requires separators before and after: `--Discovery --Server --layer2 ip:`
 - A long parameter *can* be separated by an equal sign from its argument `--layer2=ip:` is ok (and even better readable)
+- Parameters with an omitted optional argument cannot precede non-option arguments. `knxd` has alternate syntax for this: use `-b` or `--layer2`.
 
 Two notation examples of the same parameters:
 ````
-knxd -t1023 -u/tmp/knx -bip:
+knxd -t1023 -u/tmp/knx ip:
 knxd --trace=1023 --listen-local-file=/tmp/knx --layer2=ip:
 ````
-If you frequently start knxd from the command line by hand, you will probably go for POSIX notation, as it is less typework, in any other case I would recommend using the long versions.
+If you frequently start knxd from the command line by hand, you will probably go for POSIX notation, as it is less typing. Otherwise I would recommend using the long versions.
 
 ### Structure of parametrization
 The recommended structure of parameters is as follows:
@@ -35,11 +36,14 @@ knxd --version|-?|--help|--usage
 Global parameters change the behaviour of the knxd program itself, and do not modify any interface behaviour
 ````
 -d, --daemon[=FILE]        start the programm as daemon. Output will be
-                           written to FILE if given
+                           written to FILE if given.
 -p, --pid-file=FILE        write the PID of the process to FILE
 -t, --trace=MASK           set trace flags (bitmask)
 -f, --error=LEVEL          set error level
 ````
+
+The `-t` and `-f` options may also be used as interface modifiers, changing logging flags for the next interface only. See below.
+
 #### address-section
 The KNX physical address of the knxd itself can be changed.
 ````
@@ -47,7 +51,8 @@ The KNX physical address of the knxd itself can be changed.
 -E, --client-addrs=ADDRSTART:n   assign addresses ADDRSTART through ADDRSTART+n
                                  to clients
 ````
-With version 0.11 (conn_sep branch) this address is *not* used for tunnelling clients, see [multicast-server-section]
+Starting with version 0.11, this address is *not* used for tunnelling clients, see [multicast-server-section].
+
 #### cache-section
 ````
 -c, --GroupCache           enable caching of group communication network
@@ -55,6 +60,7 @@ With version 0.11 (conn_sep branch) this address is *not* used for tunnelling cl
 ````
 #### multicast-server-section
 The multicast server section consists of two parts: `[server modifiers]` `server`
+
 ##### server modifiers
 Server modifiers change the behaviour of the multicast server and must be given **before** the `--Server` parameter
 ````
@@ -68,23 +74,25 @@ Server modifiers change the behaviour of the multicast server and must be given 
 
 ````
 ##### server 
-The `--Server` parameter **must** follow after the server modifiers
+The `--Server` parameter **must** be used after the server modifiers.
 ````
 -S, --Server[=ip[:port]]   starts an EIBnet/IP multicast server 
                           (default address:port 224.0.23.12:3671)
 ````
 If the multicast server is used, there must only be one multicast server parameter given.
-Be aware that having two knxd (or other makes) multicast router in the same network lead to telegram loops, as each of the router feels obliged to forward the telegrams coming from the other router!
+Be aware that having two knxd (or other) multicast routers in the same network leads to telegram loops, as both routers will forward the telegrams coming from the other router!
+
 #### local-listener-section
-Comparable to the multicast server, the local listener allows clients to connect to the knxd. Unlike with the multicast server, the clients must directly connect to the knxd's computer, whereas the multicast server is reachable over its well-known multicast address.
+Comparable to the multicast server, the local listener allows clients to connect to knxd. Unlike with the multicast server, the clients must directly connect to the knxd's computer, whereas the multicast server is reachable over its well-known multicast address.
 ````
 -i, --listen-tcp[=PORT]    listen at TCP port PORT (default 6720)
 -u, --listen-local[=FILE]  listen at Unix domain socket FILE (default
-                           /tmp/eib)
+                           /run/knx)
 ````
-You can define multiple TCP and/or UNIX socket listeners. `/tmp/eib` will be replaced by the new default `/run/knx` in future.
+You can define multiple TCP and/or UNIX socket listeners. If you need to listen to the old `/tmp/eib` socket, it's best to use a second `-u` option. A symlink will work also.
+
 #### interface-sections
-For each interface there are possible interface modifiers and an (physical) interface parameter. You may have multiple physical interfaces. As with the multicast server, the interface sections consist of two parts each: `[interface modifiers]` and `interface`
+For each interface there are possible interface modifiers and a (physical) interface parameter. You may have multiple physical interfaces. As with the multicast server, the interface sections consist of two parts each: `[interface modifiers]` and `interface`
 ##### interface modifiers
 ````
 -N, --no-monitor             the next Layer2 interface may not enter monitor
@@ -101,6 +109,8 @@ For each interface there are possible interface modifiers and an (physical) inte
 --tpuarts-disch-reset        tpuarts backend should should use a full interface
                              reset (for Disch TPUART interfaces)
 ````
+
+The `-t` and `-f` options may also be used as interface modifiers for local listeners.
 
 ##### interface
 ````
@@ -127,3 +137,4 @@ For each interface there are possible interface modifiers and an (physical) inte
 
 **dummy** is a no-op driver, used for **testing** only
 
+Note that `-i`, `-u` and `-S` also act as interfaces. More specifically, they cause `knxd` to dynamically create a new interface each time a client connects to them. (`-R -S` also creates a "real" interface, for multicasting.) Thus, `-t` and `-f` flags can also be used.
