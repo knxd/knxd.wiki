@@ -19,7 +19,7 @@ You might want to read the help text:
 
     $ knxd --help
 
-For an explanation of the command line parameters and their order see https://github.com/knxd/knxd/wiki/Command-line-parameters
+For an explanation of the command line parameters (and their order) see the [Command line parameters](https://github.com/knxd/knxd/wiki/Command-line-parameters) page.
     
 Options are parsed in order. Those which look like they might affect a specific interface probably do; they affect the _next_ interface that's set up with `-b`. The same warning applies to knxd's debugging state.
 
@@ -90,4 +90,4 @@ There are two ways to monitor bus messages with `knxtool`.
  * libev seems sufficient
 * add more tests
 * add documentation
-* see ToDo page
+* see [ToDo](https://github.com/knxd/knxd/wiki/ToDo) page
