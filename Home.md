@@ -86,11 +86,8 @@ There are two ways to monitor bus messages with `knxtool`.
 
 # Development
 ## Milestone 1.0.0
-* cleanup code base
- * which tools to install by default, which keep only as examples -> [List of Tools](ToolsExamples)
-* add more tests
-* add documentation
-
-## Milestone 1.2
 * replace pthsem
  * libev seems sufficient
+* add more tests
+* add documentation
+* see [TODO]
