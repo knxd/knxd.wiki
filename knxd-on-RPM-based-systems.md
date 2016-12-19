@@ -27,4 +27,22 @@ Whilst the RPM code is in the making, you can take these steps to set up a worki
 ##Tested on##
 Please add here which RPM-based systems where knxd was compiled and installed, and whether it worked.
 * Fedora 21, compiled and installed OK, USB connection does not work (Issue 126)
+* CentOS 7, compiled and installed OK (stable branch)
+
+##Steps to build your own##
+
+```
+sudo yum -y install git rpm-build make gcc gcc-c++ libtool vim-enhanced
+wget https://www.auto.tuwien.ac.at/~mkoegler/pth/pthsem_2.0.8.tar.gz
+rpmbuild -ta pthsem_2.0.8.tar.gz
+sudo rpm -i ~/rpmbuild/RPMS/x86_64/*.rpm
+git clone https://github.com/knxd/knxd.git
+cd knxd
+git checkout stable
+mkdir -p rpm/{SRPMS,RPMS}
+./bootstrap.sh
+./configure
+rpmbuild -ba rpm/knxd.spec
+sudo rpm -i rpm/RPMS/x86_64/knxd-0.10.14-0.x86_64.rpm
+```
 
