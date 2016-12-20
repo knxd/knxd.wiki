@@ -42,6 +42,10 @@ git checkout stable
 mkdir -p rpm/{SRPMS,RPMS}
 ./bootstrap.sh
 ./configure
+cd ..
+cp -a knxd knxd-0.10.14
+rm -rf knxd-0.10.14/.git
+tar czf knxd/knxd-0.10.14.tar.gz knxd-0.10.14
 rpmbuild -ba rpm/knxd.spec
 sudo rpm -i rpm/RPMS/x86_64/knxd-0.10.14-0.x86_64.rpm
 ```
