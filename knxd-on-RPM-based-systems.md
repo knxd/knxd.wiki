@@ -32,7 +32,7 @@ Please add here which RPM-based systems where knxd was compiled and installed, a
 ##Steps to build your own##
 
 ```
-sudo yum -y install git rpm-build make gcc gcc-c++ libtool vim-enhanced
+sudo yum -y install git rpm-build make gcc gcc-c++ libtool systemd-devel
 wget https://www.auto.tuwien.ac.at/~mkoegler/pth/pthsem_2.0.8.tar.gz
 rpmbuild -ta pthsem_2.0.8.tar.gz
 sudo rpm -i ~/rpmbuild/RPMS/x86_64/*.rpm
