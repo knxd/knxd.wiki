@@ -38,27 +38,31 @@ Please add here which RPM-based systems where knxd was compiled and installed, a
 * Fedora 21, compiled and installed OK, USB connection does not work (Issue 126)
 * CentOS 7, compiled and installed OK (stable branch)
 
-##Steps to build your own on RHEL6##
+##Steps to build v0.10.x on RHEL6##
+
+(if, for whatever reason, you like to install v0.10.x on RHEL7, the spec file is compatible)
 
 ```bash
 # install needed tools
+cd ~
 sudo yum -y install git rpm-build make gcc gcc-c++ libtool systemd-devel
 # get, build and install pthsem
 wget https://www.auto.tuwien.ac.at/~mkoegler/pth/pthsem_2.0.8.tar.gz
 rpmbuild -ta pthsem_2.0.8.tar.gz
 sudo rpm -i ~/rpmbuild/RPMS/x86_64/*.rpm
-# get and build knxd rpm
-git clone https://github.com/knxd/knxd.git
-cd knxd
-git checkout stable
-mkdir -p rpm/{SRPMS,RPMS}
+# fetch a v0.10.x release from https://github.com/knxd/knxd/releases
+wget https://github.com/knxd/knxd/archive/v0.10.18.tar.gz
+tar xzf v0.10.18.tar.gz
+cd knxd-0.10.18
 ./bootstrap.sh
-./configure
 cd ..
-cp -a knxd knxd-0.10.14
-rm -rf knxd-0.10.14/.git
-tar czf knxd/knxd-0.10.14.tar.gz knxd-0.10.14
-rpmbuild -ba rpm/knxd.spec
-sudo rpm -i rpm/RPMS/x86_64/knxd-0.10.14-0.x86_64.rpm
+# build knxd rpm
+mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+tar czf ~/rpmbuild/SOURCES/knxd-0.10.18.tar.gz knxd-0.10.18/
+wget -O ~/rpmbuild/SPECS/knxd.elX.spec https://github.com/mike-kfed/knxd/raw/stablerpm/rpm/knxd.elX.spec
+rpmbuild -ba ~/rpmbuild/SPECS/knxd.elX.spec
 ```
 
+##Steps to build current on RHEL7##
+
+coming soon, working spec file is about to be merged, steps similar to RHEL6 but without pthsem (no longer needed)
