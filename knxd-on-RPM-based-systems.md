@@ -1,6 +1,15 @@
 On RPM-based systems (RedHat, CentOS, Fedora, ...) it is possible to compile and install knxd. Here are some points to watch out for.
-##PTHSEM##
-You should download and compile pthsem-2.0.8 just like it was needed for eibd. Make sure it is installed and you should know were it is located.
+
+## Centos 7, RHEL 7 ##
+
+Just use the provided specfile found in `rpm/knxd.spec`
+
+## Centos 6, RHEL 6 ##
+
+- You can only use the knxd-0.10.x releases, the compiler is too old on those systems to support more recent releases
+- working spec file to build v0.10.x on RHEL 6/7 can be found here: https://github.com/mike-kfed/knxd/blob/stablerpm/rpm/knxd.elX.spec
+- it is not advised to run knxd with usb devices on RHEL 6, because libusb is superancient and flaky
+- **pthsem** is needed, download and compile pthsem-2.0.8
 
 ##Compiler environment##
 You will need a working compiler environment with the required header files for some key components. Depending on which features you want to activate in knxd, some libraries may be needed. Typically, if you want to compile knxd with usb support, you will need libusb and its headers. These often have names that end with -devel.
@@ -29,7 +38,7 @@ Please add here which RPM-based systems where knxd was compiled and installed, a
 * Fedora 21, compiled and installed OK, USB connection does not work (Issue 126)
 * CentOS 7, compiled and installed OK (stable branch)
 
-##Steps to build your own##
+##Steps to build your own on RHEL6##
 
 ```
 sudo yum -y install git rpm-build make gcc gcc-c++ libtool systemd-devel
