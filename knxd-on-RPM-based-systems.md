@@ -40,11 +40,14 @@ Please add here which RPM-based systems where knxd was compiled and installed, a
 
 ##Steps to build your own on RHEL6##
 
-```
+```bash
+# install needed tools
 sudo yum -y install git rpm-build make gcc gcc-c++ libtool systemd-devel
+# get, build and install pthsem
 wget https://www.auto.tuwien.ac.at/~mkoegler/pth/pthsem_2.0.8.tar.gz
 rpmbuild -ta pthsem_2.0.8.tar.gz
 sudo rpm -i ~/rpmbuild/RPMS/x86_64/*.rpm
+# get and build knxd rpm
 git clone https://github.com/knxd/knxd.git
 cd knxd
 git checkout stable
