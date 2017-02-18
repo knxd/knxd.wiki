@@ -8,6 +8,16 @@ is a command line program to communicate with the knxd.
 You might want to read the list of functions included:
 
     $ knxdtool list
+    $ on off write swrite read if readtemp dimup log 
+    $ busmonitor1 busmonitor2 readindividual progmodeon progmodeoff progmodetoggle progmodestatus maskver 
+    $ writeaddress vbusmonitor1 vbusmonitor2 mprogmodeon mprogmodeoff mprogmodetoggle mprogmodestatus mmaskver 
+    $ mpeitype madcread mread mwrite mpropread mpropwrite mpropdesc mpropscan groupread groupswrite groupwrite 
+    $ msetkey grouplisten groupresponse groupsresponse groupsocketlisten groupsocketread mpropscanpoll 
+    $ vbusmonitor1poll groupreadresponse groupcacheenable groupcachedisable groupcacheclear groupcacheremove 
+    $ groupcachereadsync groupcacheread mwriteplain mrestart groupsocketwrite groupsocketswrite 
+    $ xpropread xpropwrite groupcachelastupdates busmonitor3 vbusmonitor3 eibread-cgi eibwrite-cgi 
+    $ vbusmonitor1time
+
 
 Examples
 
