@@ -55,21 +55,28 @@ Switching a knx device in progmode.
 
 
 ### Progmodeoff
-Switching progmode off. 
+Switching progmode off from a knx device. 
 
     $ knxtool  progmodeon ip:192.168.178.103 1.1.5
 
 
 ### Progmodetoggle
-Togge progmode. 
+Togge progmode from a knx device. 
 
     $ knxtool  progmodetoggle ip:192.168.178.103 1.1.5
 
 
 ### Progmodestatus
-Reads the programing mode.
+Reads the programing mode of a knx device.
 
     $ knxtool progmodestatus ip:192.168.178.103 1.1.5                                                      
     $ in programming mode     
 
-                                  
+
+## Maskver
+Reads the maskversion of a knx device. 
+
+    $ knxtool maskver ip:192.168.178.103 1.1.5                                                      
+    $ Mask: 0012  
+
+    
