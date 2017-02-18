@@ -72,7 +72,7 @@ Reads the programing mode of a knx device.
     $ in programming mode     
 
 
-## Maskver
+### Maskver
 Reads the maskversion of a knx device. 
 
     $ knxtool maskver ip:192.168.178.103 1.1.5                                                      
