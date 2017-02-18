@@ -30,3 +30,12 @@ Knxd is running on a another device (Raspery pi, PC...):
 
 Stop with "ctrl c"
 
+### Busmonitor2
+Knxd is running on a another device (Raspery pi, PC...):
+
+    $ knxtool busmonitor2 ip:192.168.178.103
+    $ BC 11 17 00 19 E1 00 81 3C 
+    $ CC 
+
+Stop with "ctrl c"
+
