@@ -19,10 +19,11 @@ You might want to read the list of functions included:
     $ vbusmonitor1time
 
 
-## Examples
+## Commands, where tunneling is possible
+Knxd is running on a another device (Raspery pi, PC...), in this case the ip-adress 192.168.178.103.
+Is the knxd running local, you have to replace the ip-adress to local
 
 ### Busmonitor1
-Knxd is running on a another device (Raspery pi, PC...):
 
     $ knxtool busmonitor1 ip:192.168.178.103
     $ LPDU: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
@@ -31,7 +32,6 @@ Stop with "ctrl c"
 
 
 ### Busmonitor2
-Knxd is running on a another device (Raspery pi, PC...):
 
     $ knxtool busmonitor2 ip:192.168.178.103
     $ BC 11 17 00 19 E1 00 81 3C 
@@ -40,7 +40,6 @@ Stop with "ctrl c"
 
 
 ### vbusmonitor1
-Knxd is running on a another device (Raspery pi, PC...):
 
     $ knxtool vbusmonitor1 ip:192.168.178.103
     $ LPDU: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
