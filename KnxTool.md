@@ -60,8 +60,16 @@ Switching progmode off.
     $ knxtool  progmodeon ip:192.168.178.103 1.1.5
 
 
-### progmodetoggle
+### Progmodetoggle
 Togge progmode. 
 
     $ knxtool  progmodetoggle ip:192.168.178.103 1.1.5
 
+
+### Progmodestatus
+Reads the programing mode.
+
+    $ knxtool progmodestatus ip:192.168.178.103 1.1.5                                                      
+    $ in programming mode     
+
+                                  
