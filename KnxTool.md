@@ -46,3 +46,22 @@ Knxd is running on a another device (Raspery pi, PC...):
     $ LPDU: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
     $ LPDU: BC 11 17 00 19 E1 00 80 3D :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 00 
     $ ^C  <- from user to stop it
+
+
+### Progmodeon
+Switching a knx device in progmode. 
+
+    $ knxtool  progmodeon ip:192.168.178.103 1.1.5
+
+
+### Progmodeoff
+Switching progmode off. 
+
+    $ knxtool  progmodeon ip:192.168.178.103 1.1.5
+
+
+### progmodetoggle
+Togge progmode. 
+
+    $ knxtool  progmodetoggle ip:192.168.178.103 1.1.5
+
