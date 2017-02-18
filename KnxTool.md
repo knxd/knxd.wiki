@@ -41,6 +41,7 @@ Stop with "ctrl c"
 
 ### vbusmonitor1
 Knxd is running on a another device (Raspery pi, PC...):
+
     $ knxtool vbusmonitor1 ip:192.168.178.103
     $ LPDU: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
     $ LPDU: BC 11 17 00 19 E1 00 80 3D :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 00 
