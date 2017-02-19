@@ -5,7 +5,7 @@ is a command line program to communicate with the knxd.
 
 # Usage
 
-You might want to read the list of functions included:
+You might want to read the list of applets are included:
 
     $ knxdtool list
     $ on off write swrite read if readtemp dimup log 
@@ -21,7 +21,8 @@ You might want to read the list of functions included:
 
 ## Commands, where tunneling is possible
 Knxd is running on a another device (Raspery pi, PC...), in this case the ip-adress 192.168.178.103.
-Is the knxd running local, you have to replace the ip-adress to local
+Is the knxd running local, you have to replace the adress to ip:localhost
+usage: knxtool app url eibaddr
 
 ### Busmonitor1
 
