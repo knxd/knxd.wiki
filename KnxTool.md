@@ -25,12 +25,16 @@ If the knxd running localy, you have to replace the Ip-adress to "ip:localhost".
 
 usage: knxtool app url eibaddr
 
+
 ### On
 Switching on the group 0.0.25
+
     $ knxtool on ip:192.168.178.103 0.0.25
  
-### Onf
+
+### Off
 Switching off the group 0.0.25
+
     $ knxtool off ip:192.168.178.103 0.0.25
  
 
