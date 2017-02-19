@@ -20,8 +20,8 @@ You might want to read the list of applets are included:
 
 
 ## Commands, where tunneling is possible
-Knxd is running on a another device (Raspery pi, PC...), in this case the ip-adress 192.168.178.103.
-Is the knxd running local, you have to replace the adress to ip:localhost
+For this examples below, Knxd is running on a another device. In this case Raspery pi. Ip-adress from the Raspberry is 192.168.178.103.
+If the knxd running localy, you have to replace the Ip-adress to "ip:localhost".
 usage: knxtool app url eibaddr
 
 ### Busmonitor1
