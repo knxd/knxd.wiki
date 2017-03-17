@@ -1,4 +1,13 @@
 ## knxd parameters
+
+### configuration file
+
+Starting with v0.14, `knxd` supports using a configuration file instead of its long list of arguments.
+
+The program `knxd_args` will, when called with `knxd`'s heap of command-line arguments, emit a config file that's equivalent to these arguments. You can redirect that to a file and then use `knxd ‹filename›`. (Actually, this is what happens behind the scenes when you call `knxd` the "old" way.)
+
+The config file format is described in `doc/inifile.rst`.
+
 ### General remarks
 The order of parameters is crucial to knxd. Only a few parameters can be placed everywhere in the command line, and to avoid errors, these are treated here as if their position is fixed as it is with all the other parameters.
 
