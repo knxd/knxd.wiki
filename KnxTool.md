@@ -7,7 +7,7 @@ is a command line program to communicate with the knxd.
 
 You might want to read the list of applets are included:
 
-    $ knxdtool list
+    $ knxtool list
     $ on off write swrite read if readtemp dimup log 
     $ busmonitor1 busmonitor2 readindividual progmodeon progmodeoff progmodetoggle progmodestatus maskver 
     $ writeaddress vbusmonitor1 vbusmonitor2 mprogmodeon mprogmodeoff mprogmodetoggle mprogmodestatus mmaskver 
