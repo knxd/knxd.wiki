@@ -18,20 +18,20 @@ On RPM-based systems (RedHat, CentOS, Fedora, ...) it is possible to compile and
 - it is not advised to run knxd with usb devices on RHEL 6, because libusb is superancient and flaky
 - **pthsem** is needed, download and compile pthsem-2.0.8
 
-##Compiler environment##
+## Compiler environment ##
 You will need a working compiler environment with the required header files for some key components. Depending on which features you want to activate in knxd, some libraries may be needed. Typically, if you want to compile knxd with usb support, you will need libusb and its headers. These often have names that end with -devel.
 
 Furthermore, you will need automake and libtool, as the make process for knxd needs these.
 
 To download knxd, using git is the easiest way.
 
-##Using bootstrap.sh##
+## Using bootstrap.sh ##
 Not yet tested
 
-##Making RPMs##
+## Making RPMs ##
 The code to make RPMs can be called using the make RPM command. However, the master branch of early 2016 does not work yet, as some files are missing.
 
-##Manual installation for systemd##
+## Manual installation for systemd ##
 Whilst the RPM code is in the making, you can take these steps to set up a working systemd service:
 * define a new group and user named knxd
 * copy the systemd/knxd.socket and systemd/knxd.service to your systemd folder (e.g. /etc/systemd/system)
@@ -40,12 +40,12 @@ Whilst the RPM code is in the making, you can take these steps to set up a worki
 * ensure the knxd binary is correctly installed.
 * start first the socket, then the service.
 
-##Tested on##
+## Tested on ##
 Please add here which RPM-based systems where knxd was compiled and installed, and whether it worked.
 * Fedora 21, compiled and installed OK, USB connection does not work (Issue 126)
 * CentOS 7, compiled and installed OK (stable branch)
 
-##Steps to build knx-0.10.x on RHEL6##
+## Steps to build knx-0.10.x on RHEL6 ##
 
 (if, for whatever reason, you like to install v0.10.x on RHEL7, the spec file is compatible)
 
@@ -72,7 +72,7 @@ wget -O ~/rpmbuild/SPECS/knxd.elX.spec https://github.com/mike-kfed/knxd/raw/sta
 rpmbuild -ba ~/rpmbuild/SPECS/knxd.elX.spec
 ```
 
-##Steps to build current on RHEL7##
+## Steps to build current on RHEL7 ##
 
 steps are similar to RHEL6 but without pthsem (no longer needed) and with libev
 
