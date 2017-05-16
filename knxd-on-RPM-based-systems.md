@@ -2,7 +2,14 @@ On RPM-based systems (RedHat, CentOS, Fedora, ...) it is possible to compile and
 
 ## Centos 7, RHEL 7 ##
 
-Just use the provided specfile found in `rpm/knxd.spec`
+- You can only use the knxd-0.12.x releases, the compiler is too old on those systems to support more recent releases
+- Just use the provided specfile found in `rpm/knxd.spec`
+
+## OpenSUSE 13 ##
+
+- You can only use the knxd-0.12.x releases, the compiler is too old on those systems to support more recent releases
+- Just use the provided specfile found in `rpm/knxd.spec`
+- Instead of the yum line use `zypper install libev-devel libusb-1_0-devel gcc-c++ rpm-build systemd-devel libtool` else follow the steps in the RHEL 7 documentation. 
 
 ## Centos 6, RHEL 6 ##
 
