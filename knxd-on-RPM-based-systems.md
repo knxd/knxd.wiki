@@ -1,5 +1,27 @@
 On RPM-based systems (RedHat, CentOS, Fedora, ...) it is possible to compile and install knxd. Here are some points to watch out for.
 
+## Fedora 25
+
+- works for knxd-0.14.x and upwards
+- first install dependencies, then follow build steps like for RHEL 7
+```
+sudo dnf install wget rpm-build make gcc gcc-c++ libtool systemd-devel libusbx-devel libev-devel fmt-devel
+```
+
+## openSUSE LEAP (42.3)
+
+- works for knxd-0.14.x and upwards (with gcc6 installed)
+- it does not have libfmt as rpm! build works because it can be pulled at configure time and is statically(?) linked to knxd.
+- first install dependencies, then follow build steps like for RHEL 7
+```sh
+sudo zypper install gcc6 gcc6-c++ libusb-1_0-devel libev-devel rpm-build libtool cmake systemd-devel
+# needed to make gcc 5 default
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 50
+# check your alternatives with
+sudo update-alternatives --config gcc
+```
+
 ## Centos 7, RHEL 7 ##
 
 - You can only use the knxd-0.12.x releases, the compiler is too old on those systems to support more recent releases
@@ -9,7 +31,11 @@ On RPM-based systems (RedHat, CentOS, Fedora, ...) it is possible to compile and
 
 - You can only use the knxd-0.12.x releases, the compiler is too old on those systems to support more recent releases
 - Just use the provided specfile found in `rpm/knxd.spec`
-- Instead of the yum line use `zypper install libev-devel libusb-1_0-devel gcc-c++ rpm-build systemd-devel libtool` else follow the steps in the RHEL 7 documentation. 
+- Instead of the yum line use  else follow the steps in the RHEL 7 documentation. 
+
+```sh
+sudo zypper install libev-devel libusb-1_0-devel gcc-c++ rpm-build systemd-devel libtool
+```
 
 ## Centos 6, RHEL 6 ##
 
