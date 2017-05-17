@@ -15,7 +15,7 @@ sudo dnf install wget rpm-build make gcc gcc-c++ libtool systemd-devel libusbx-d
 - first install dependencies, then follow build steps like for RHEL 7
 ```sh
 sudo zypper install gcc6 gcc6-c++ libusb-1_0-devel libev-devel rpm-build libtool cmake systemd-devel
-# needed to make gcc 5 default
+# needed to make gcc v6 default
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 50
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 50
 # check your alternatives with
