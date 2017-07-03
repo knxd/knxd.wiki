@@ -105,9 +105,10 @@ There are two ways to monitor bus messages with `knxtool`.
   This mode is disruptive: the interface will not participate in routing KNX messages while you're monitoring it. Currently, the only way to tell `knxd` which interface you want to affect is to add the `-N` option in front of every interface you do *not* want to monitor.
 
 # Development
+
 ## Milestone 1.0.0
-* replace pthsem
- * libev seems sufficient
+
+* replaced pthsem with libev (done with v0.12)
 * add more tests
 * add documentation
 * see [ToDo](https://github.com/knxd/knxd/wiki/ToDo) page
