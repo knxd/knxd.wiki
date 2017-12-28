@@ -6,6 +6,8 @@ Starting with v0.14, `knxd` supports using a configuration file instead of its l
 
 The program `knxd_args` will, when called with `knxd`'s heap of command-line arguments, emit a config file that's equivalent to these arguments. You can redirect that to a file and then use `knxd ‹filename›`. (Actually, this is what happens behind the scenes when you call `knxd` the "old" way.)
 
+If you start knxd via systemd, you can refer to your configuration file with the line `KNXD_OPTS=/etc/knxd.ini`in `/etc/knxd.conf`.
+
 The config file format is described in `doc/inifile.rst`.
 
 ### General remarks
