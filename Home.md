@@ -17,19 +17,15 @@ KNX messages can be transmitted
 
 `knxd` is actively developed. Please choose the branch you're most comfortable with.
 
-* v0.10 "oldstable"
+* v0.12 "oldstable"
 
   No longer maintained; requires the pthsem library. Use only if you need to do regression testing.
 
-* v0.12 "stable"
+* v0.14 "stable"
 
   Current stable version for general use.
 
-* v0.14 "master"
-
-  The (not-too-distant-)future stable version. Supports a configuration file and more filters.
-
-* "dev"
+* "dev" (to become v0.16)
 
   Development branch. New disruptive features here. Expect it to not build without hand-holding.
 
