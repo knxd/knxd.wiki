@@ -39,6 +39,8 @@ For an explanation of the command line parameters (and their order) see the [Com
     
 Options are parsed in order. Those which look like they might affect a specific interface probably do; they affect the _next_ interface that's set up with `-b`. The same warning applies to knxd's debugging state.
 
+Internally, starting with v0.14 options are converted to a .ini-style configuration file. You can separate these steps: run `/usr/lib/knxd_args` with knxd's arguments and redirect the output someplace. Then run `knxd /that/file/name`.
+
 ## Globals
 
 Every device in a KNX system requires a physical address, and `knxd` is no exception. On a simple bus system with no filtering or routing gateways you can use any free address; check your installation's documentation (which you'll need anyway). The default is `0.0.1` which usually works, except when it doesn't. Use `-e 1.2.3` to change it.
