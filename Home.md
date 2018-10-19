@@ -1,4 +1,4 @@
-knxd is a fork of eibd from the [bcuskd-0.0.5](https://www.auto.tuwien.ac.at/~mkoegler/index.php/bcusdk) which is no longer maintained.
+knxd is a fork of eibd from the [bcusdk-0.0.5](https://www.auto.tuwien.ac.at/~mkoegler/index.php/bcusdk) which is no longer maintained.
 
 # Features
 
