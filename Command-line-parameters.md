@@ -136,16 +136,18 @@ The `-t` and `-f` options may also be used as interface modifiers for local list
 
 **ipt** connects with the EIBnet/IP **Tunneling** protocol over an EIBnet/IP gateway. The gateway must be configured to route the necessary addresses
 
-**iptn** connects with the EIBnet/IP **Tunneling** protocol over an EIBnet/IP gateway using **NAT mode**
+**iptn** is an old alias for **ipt** with a `nat=true` parameter. It connected with the EIBnet/IP **Tunneling** protocol over an EIBnet/IP gateway using **NAT mode**. You can't use this alias in the configuration file.
 
-**bcu1s** connects using the PEI16 Protocol over a BCU to the bus (using an experimental user mode driver)
+**bcu1s** connects using the PEI16 Protocol over a BCU to the bus (using an experimental user mode driver). It is no longer supported.
 
-**tpuarts** connects to the EIB bus over a TPUART (using a serial interface)
+**tpuarts** connects to KNX using a TPUART (using a serial interface)
 
 **usb** connects over a KNX USB interface (Famous HID-mode KNX interface)
 
-**NCN5120** connects to the EIB bus over an NCN5120 with 38400 baud and 8-bit mode
+**ncn5120** connects to KNX using an NCN5120 with 38400 baud and 8-bit mode.
 
 **dummy** is a no-op driver, used for **testing** only
+
+**tpuarttcp** and **ncn5120tcp** use the same driver as their non-TCP counterparts, but connect to a remote host (where, presumably, `socat` or a similar program connects them to a serial port).
 
 Note that `-i`, `-u` and `-S` also act as interfaces. More specifically, they cause `knxd` to dynamically create a new interface each time a client connects to them. (`-R -S` also creates a "real" interface, for multicasting.) Thus, `-t` and `-f` flags can also be used.
