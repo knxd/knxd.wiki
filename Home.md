@@ -66,11 +66,11 @@ The `-i` or `--listen-tcp` option tells knxd to accept client connections on a s
 
 #### Multicast server
 
-The `-S` option starts a multicast server; the default is port 3671 on address 224.0.23.12. Most likely, you really want options `-R -S` so that knxd actually routes multicast data. This is the network mode ETS uses when you attach to an interface. Note that multicast packets get blocked by some WLAN APs.
+The `-S` or `--Server` option starts a multicast server; the default is port 3671 on address 224.0.23.12. Most likely, you really want options `-R -S` or `--Routing --Server` so that knxd actually routes multicast data. This is the network mode ETS uses when you attach to an interface. Note that multicast packets get blocked by some WLAN APs.
 
 #### Tunneling server
 
-`-T -S` starts a UDP-based server to which clients can connect. This is the network mode ETS uses if you attach to a specific host. Most likely, you really want `-n HOSTNAME -D -T -R -S`.
+`-T -S` or `--Tunnelling --Server` starts a UDP-based server to which clients can connect. This is the network mode ETS uses if you attach to a specific host. Most likely, you really want `-n HOSTNAME -D -T -R -S` or `--Name=HOSTNAME --Discovery --Tunnelling --Routing --Server`.
 
 #### Multicast client
 
