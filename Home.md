@@ -62,7 +62,7 @@ You may or may not need to use any interface-specific options.
 
 #### Local server
 
-The `-i` and `-u` options tell knxd to accept client connections on a specific IP or Unix socket. You want one or both of these if you have client programs which specifically talk to `knxd`. This includes the tools, examples and language bindings which come with knxd.
+The `-i` or `--listen-tcp` option tells knxd to accept client connections on a specific IP.  The `-u` or `--listen-local` option tells knxd to accept client connections on a Unix socket. You want one or both of these if you have client programs which specifically talk to `knxd`. This includes the tools, examples and language bindings which come with knxd.
 
 #### Multicast server
 
