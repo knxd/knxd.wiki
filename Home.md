@@ -43,9 +43,9 @@ Internally, starting with v0.14 options are converted to a .ini-style configurat
 
 ## Globals
 
-Every device in a KNX system requires a physical address, and `knxd` is no exception. On a simple bus system with no filtering or routing gateways you can use any free address; check your installation's documentation (which you'll need anyway). The default is `0.0.1` which usually works, except when it doesn't. Use `-e 1.2.3` to change it.
+Every device in a KNX system requires a physical address, and `knxd` is no exception. On a simple bus system with no filtering or routing gateways you can use any free address; check your installation's documentation (which you'll need anyway). The default is `0.0.1` which usually works, except when it doesn't. Use `-e 1.2.3` or `--eibaddr=1.2.3` to change it.
 
-Programs which talk to `knxd` are essentially KNX devices, so they may need their own address. The default is to re-use knxd's physical address, which doesn't work very well. Use `-E 1.2.3:10` to tell knxd that addresses 1.2.3 through 1.2.12 are available for assignment to its clients.
+Programs which talk to `knxd` are essentially KNX devices, so they may need their own address. The default is to re-use knxd's physical address, which doesn't work very well. Use `-E 1.2.3:10` or `--client-addrs=1.2.3:10` to tell knxd that addresses 1.2.3 through 1.2.12 are available for assignment to its clients.
 
 ## Interfaces
 
