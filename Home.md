@@ -53,7 +53,7 @@ Keep in mind that `knxd` is a router; therefore you need at least two interfaces
 
 ### Physical Interfaces
 
-You specify a physical interface with `-b layer-2-URL`. Example: `-b tpuarts:/dev/ttyACM0`.
+You specify a physical interface with `-b layer-2-URL` or `--layer2=layer-2-URL`. Example: `-b tpuarts:/dev/ttyACM0` or `--layer2=tpuarts:/dev/ttyACM0`.
 Ask whoever gave or sold you your interface if you're not sure which driver to use.
 
 You may or may not need to use any interface-specific options.
