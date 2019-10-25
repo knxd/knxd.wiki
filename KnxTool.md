@@ -77,7 +77,7 @@ Stop with "ctrl c"
 You can use i.e. [multitail](https://github.com/flok99/multitail) to colorize the Monitor output. 
     
 <details><summary>
-<a class="btnfire small stroke"><em class="fas fa-chevron-circle-down"></em>Colorsheme for knxtool</a>    
+<a class="btnfire small stroke"><em class="fas fa-chevron-circle-down"></em>Multitail Colorsheme for knxtool</a>    
 </summary>
 <p>
     
