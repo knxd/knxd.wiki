@@ -37,12 +37,18 @@ Switching off the group 0.0.25
 
     $ knxtool off ip:192.168.178.103 0.0.25
  
+### Maskver
+Reads the maskversion of a knx device. 
 
+    $ knxtool maskver ip:192.168.178.103 1.1.5                                                      
+    $ Mask: 0012  
+
+## Monitor
 ### Busmonitor1
 
     $ knxtool busmonitor1 ip:192.168.178.103
-    $ LPDU: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
-    $ LPDU: CC :ACK
+    $ L_Busmon: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
+    $ L_Busmon: CC :ACK
 Stop with "ctrl c"
 
 
@@ -57,11 +63,49 @@ Stop with "ctrl c"
 ### vbusmonitor1
 
     $ knxtool vbusmonitor1 ip:192.168.178.103
-    $ LPDU: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
-    $ LPDU: BC 11 17 00 19 E1 00 80 3D :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 00 
+    $ L_Busmon: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
+    $ L_Busmon: BC 11 17 00 19 E1 00 80 3D :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 00 
     $ ^C  <- from user to stop it
 
+### vbusmonitor1time
 
+    $ knxtool vbusmonitor1time ip:192.168.178.103
+    $ 20:32:21:318 L_Busmon: BC 11 17 00 19 E1 00 81 3C :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 01 
+    $ 20:32:21:385 L_Busmon: BC 11 17 00 19 E1 00 80 3D :L_Data low from 1.1.23 to 0/0/25 hops: 06 T_DATA_XXX_REQ A_GroupValue_Write (small) 00 
+    $ ^C  <- from user to stop it
+
+You can use i.e. [multitail](https://github.com/flok99/multitail) to colorize the Monitor output. 
+    
+<details><summary>
+<a class="btnfire small stroke"><em class="fas fa-chevron-circle-down"></em>Colorsheme for knxtool</a>    
+</summary>
+<p>
+    
+    # knxd knxtool
+    colorscheme:knxtool:knxd knxtool Busmonitor
+    cs_re:white,,bold:^....-..-.. ..:..:......
+    cs_re:white:^..:..:......
+    cs_re:yellow:(\sL_Busmon:\s)
+    cs_re:yellow:(\shops:\s)
+    cs_re:yellow:(\T_Data_Group\s)
+    cs_re_s:white:L_Busmon:(.*):L_Data
+    cs_re:yellow::L_Data*
+    cs_re_s:green,,bold:hops:(.*)T_Data_Group
+    cs_re:cyan,,underline/bold:[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}
+    cs_re:magenta,,underline/bold:[0-9]{1,3}\/[0-9]{1,3}\/[0-9]{1,3}
+    cs_re:green:A_GroupValue_Read
+    cs_re:red:A_GroupValue_Write
+    cs_re:blue:A_GroupValue_Response
+</p>
+</details>
+
+    $ multitail -cS knxtool -L "knxtool busmonitor1 ip:ip:192.168.178.103"
+    $ multitail -cS knxtool -L "knxtool busmonitor2 ip:ip:192.168.178.103"
+    $ multitail -cS knxtool -L "knxtool vbusmonitor1 ip:ip:192.168.178.103"
+    $ multitail -cS knxtool -L "knxtool vbusmonitor1time ip:ip:192.168.178.103"
+
+
+## Progmode 
 ### Progmodeon
 Switching a knx device in progmode. 
 
@@ -85,12 +129,4 @@ Reads the programing mode of a knx device.
 
     $ knxtool progmodestatus ip:192.168.178.103 1.1.5                                                      
     $ in programming mode     
-
-
-### Maskver
-Reads the maskversion of a knx device. 
-
-    $ knxtool maskver ip:192.168.178.103 1.1.5                                                      
-    $ Mask: 0012  
-
     
