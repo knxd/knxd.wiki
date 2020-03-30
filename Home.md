@@ -19,15 +19,19 @@ KNX messages can be transmitted
 
 * v0.12 "oldstable"
 
-  No longer maintained; requires the pthsem library. Use only if you need to do regression testing.
+  No longer maintained; requires the deprecated pthsem library. Use this only if you need to do regression testing.
 
-* v0.14 "stable"
+* v0.14 "master"
 
   Current stable version for general use.
 
 * "dev" (to become v0.16)
 
   Development branch. New disruptive features here. Expect it to not build without hand-holding.
+
+* "deb"
+
+  This branch follows "stable" but also contains the files required for building on Debian, Ubuntu, or other Linux distributions derived from them.
 
 # Usage
 
@@ -86,21 +90,21 @@ Some older KNX/IP interfaces don't really work with this method. It's recommende
 
 ### Single-server mode
 
-With the exception of multicast, technically a server is not an interface – it creates a new one for every connecting client. Thus, starting `knxd -u` or `knxd -TS` just to facilitate a couple of clients to talk to each other (i.e. not using any other interface option) makes sense – in theory. However, in actual practice this is a configuration error. If you really intent to run knxd that way, you need to add a `dummy:` interface.
+With the exception of multicast, technically a server is not an interface – it creates a new one for every connecting client. Thus, starting `knxd -u` or `knxd -TS` just to facilitate a couple of clients to talk to each other (i.e. not using any other interface option) makes sense – in theory. However, in actual practice this is a configuration error because it's almost never what you actually want. If you really intent to run knxd that way, you need to add a `dummy` interface.
 
 ## Debugging et al.
 
 Use `-t 0xffc -f 9` if you want to watch in excruciating detail what `knxd` is doing.
 
-There are two ways to monitor bus messages with `knxtool`.
+There used to be two ways to monitor bus messages with `knxtool`.
 
 * The "vbusmonitor" modes hook into the router and get a copy of every message.
 
-  This is probably the mode you want.
+  This is probably the mode you want; it's also the one that's currently supported.
 
 * The "busmonitor" modes detach your physical interface and send every bus message to the monitor.
 
-  This mode is disruptive: the interface will not participate in routing KNX messages while you're monitoring it. Currently, the only way to tell `knxd` which interface you want to affect is to add the `-N` option in front of every interface you do *not* want to monitor.
+  This mode is disruptive: the interface will not participate in routing KNX messages while you're monitoring it. As knxd now supports multiple interfaces and the old `knxtool` protocol has no way to tell knxd which to use, this mode is currently not supported.
 
 # Development
 
