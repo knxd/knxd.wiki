@@ -16,7 +16,11 @@ After physical installation of the board, and powering of the raspberry pi, the 
 ````bash
 $ sudo raspi-config
 ````
-In `9 Advanced` go to `A8 Serial` and disable the service.
+Jessy:
+* In `9 Advanced` go to `A8 Serial` and disable the service.
+
+Buster:
+* In `5 Interfacing Options` go to `P6 Serial` and disable the serial login shell and the serial interface itself.
 
 ### udev configuration of the interface
 First we collect two parameters of the interface, we query them with:
