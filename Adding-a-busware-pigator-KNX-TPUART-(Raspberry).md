@@ -20,7 +20,7 @@ Jessy:
 * In `9 Advanced` go to `A8 Serial` and disable the service.
 
 Buster:
-* In `5 Interfacing Options` go to `P6 Serial` and disable the serial login shell and the serial interface itself.
+* In `5 Interfacing Options` go to `P6 Serial` and disable the serial login shell, but **not** the serial interface itself.
 
 ### udev configuration of the interface
 First we collect two parameters of the interface, we query them with:
