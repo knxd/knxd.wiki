@@ -24,10 +24,15 @@ Buster:
 
 ### udev configuration of the interface
 First we collect two parameters of the interface, we query them with:
-````bash
-$ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*uart
-````
+
+Jessy:
+* ````bash $ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*uart````
 It is supposed to answer something like `KERNELS=="3f201000.uart"`
+
+Buster:
+* ````bash $ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*serial````
+It is supposed to answer something like `KERNELS=="fe201000.serial"`
+
 ````bash
 $ sudo udevadm info -a /dev/ttyAMA0 | grep \{id\}
 ````
