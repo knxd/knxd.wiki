@@ -1,4 +1,5 @@
 ## About
+
 This wiki page is about enabling an extension board for KNX bus access sold by http://busware.de for the Raspberry 1b+ and 2 (and also 3, see [below](https://github.com/knxd/knxd/wiki/Adding-a-busware-pigator-KNX-TPUART-(Raspberry)#make-it-work-on-a-raspberry-pi3))
 
 <img alt="Picture of hardware" src="http://shop.busware.de/images/IMG_4727.jpg" width="160" height="107">
@@ -16,22 +17,28 @@ After physical installation of the board, and powering of the raspberry pi, the 
 ````bash
 $ sudo raspi-config
 ````
-Jessy:
-* In `9 Advanced` go to `A8 Serial` and disable the service.
+<ins>Jessy:</ins>
+>In `9 Advanced` go to `A8 Serial` and disable the service.
 
-Buster:
-* In `5 Interfacing Options` go to `P6 Serial` and disable the serial login shell, but **not** the serial interface itself.
+<ins>Buster:</ins>
+>In `5 Interfacing Options` go to `P6 Serial` and disable the serial login shell, but **not** the serial interface itself.
 
 ### udev configuration of the interface
 First we collect two parameters of the interface, we query them with:
 
-Jessy:
-* ````bash $ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*uart````
-It is supposed to answer something like `KERNELS=="3f201000.uart"`
+<ins>Jessy:</ins>
+>````bash
+>$ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*uart
+>````
+>
+>It is supposed to answer something like `KERNELS=="3f201000.uart"`
 
-Buster:
-* ````bash $ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*serial````
-It is supposed to answer something like `KERNELS=="fe201000.serial"`
+<ins>Buster:</ins>
+>````bash
+>$ sudo udevadm info -a /dev/ttyAMA0 | grep KERNELS.*serial
+>````
+>
+>It is supposed to answer something like `KERNELS=="fe201000.serial"`
 
 ````bash
 $ sudo udevadm info -a /dev/ttyAMA0 | grep \{id\}
