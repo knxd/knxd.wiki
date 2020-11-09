@@ -1,13 +1,3 @@
-## threading, rewriting
-
-* rewrite to target pthreads or separate processes (low-level drivers) and libev++ (the rest). Boost::threads includes a "wait for one of N events" helper that really helps; the rest is just a matter of coding.
-
-* get rid of all of these internal queues. They are useless. Exception: writing to external buses or interfaces.
-
-* also add some pacing code when writing (bus bandwidth is limited, we don't want to send 100 read requests back-to-back when a client starts up).
-
-* There's a lot of packet copying going on, much of which can be replaced with "const" (and refcounting).
-
 ## Address filtering
 
 * physical addresses: time out if you don't see a device sending for _however long_
