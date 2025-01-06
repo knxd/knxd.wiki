@@ -2,7 +2,7 @@ knxd is a fork of eibd from the [bcusdk-0.0.5](https://www.auto.tuwien.ac.at/~mk
 
 # Features
 
-KNX (or EIB) is a low-speed bus system for home or building automation. It's an established industry standard with many manufacturers and very good interoperability.
+KNX (formerly EIB) is a low-speed bus system for home or building automation. It's an established industry standard with many manufacturers and very good interoperability.
 
 KNX messages can be transmitted
 * on the physical bus wires which 99% of KNX devices use
@@ -21,7 +21,7 @@ KNX messages can be transmitted
 
   No longer maintained; requires the deprecated pthsem library. Use this only if you need to do regression testing.
 
-* v0.14 "master"
+* v0.14 "main"
 
   Current stable version for general use.
 
@@ -29,9 +29,9 @@ KNX messages can be transmitted
 
   Development branch. New disruptive features here. Expect it to not build without hand-holding.
 
-* "deb"
+* "debian"
 
-  This branch follows "stable" but also contains the files required for building on Debian, Ubuntu, or other Linux distributions derived from them.
+  This branch follows "main", but also contains the files required for building on Debian, Ubuntu, or other Linux distributions derived from them.
 
 # Usage
 
