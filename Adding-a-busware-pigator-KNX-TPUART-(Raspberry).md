@@ -11,7 +11,7 @@ When developing this wiki page, I had the following configuration:
 - knxd installed according to README
 
 ## Installation
-After physical installation of the board, and powering of the raspberry pi, the knx interface will become /dev/ttyAMA0, which is owned by root. Comparable to the [Installation of the TUL](https://github.com/knxd/knxd#adding-a-tpuart-usb-interface) we need to change that, and we need to change the fact that any tty Interface is automatically used by the `getty` service that allows terminal services on serial lines. If you do need that service (you connect to your raspberry pi with a terminal over a serial line (and not via (w)lan) you need to figure out a different approach!
+After physical installation of the board, and powering of the raspberry pi, the knx interface will become /dev/ttyAMA0, which is owned by root. Comparable to the [Installation of the TUL](https://github.com/knxd/knxd#user-content-adding-a-tpuart-usb-interface-serial-usb) we need to change that, and we need to change the fact that any tty Interface is automatically used by the `getty` service that allows terminal services on serial lines. If you do need that service (you connect to your raspberry pi with a terminal over a serial line (and not via (w)lan) you need to figure out a different approach!
 
 ### Disabling getty:
 ````bash
