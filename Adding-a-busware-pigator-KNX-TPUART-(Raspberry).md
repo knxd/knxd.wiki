@@ -56,7 +56,7 @@ ACTION=="add", SUBSYSTEM=="tty", ATTRS{id}=="00241011", KERNELS=="3f201000.uart"
 ````
 It is important that the **KERNELS==** and the **ATTRS{id}==** entries exactly match your results from the query above!
 
-After a reboot you will have a device `/dev/ttyAMA0` which is owned by knxd, it has a new link `/dev/ttyKNX1` which can be used for the knxd **--layer2:tpuarts:/dev/ttyKNX1**
+After a reboot you will have a device `/dev/ttyAMA0` which is owned by knxd, it has a new link `/dev/ttyKNX1` which can be used for the knxd **--layer2=tpuarts:/dev/ttyKNX1**
 
 ````bash
 pi@raspberry:~ $ ls -ahl /dev/ttyKNX1
